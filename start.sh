@@ -22,13 +22,21 @@ echo ">>> [1/6] Установка базовых зависимостей и п
 sudo apt update
 
 sudo apt install -y \
-    git build-essential cmake meson ninja-build pkg-config python3 \
-    python3-pip python3-venv \
-    i3-wm polybar picom rofi feh \
+    xorg xinit x11-xserver-utils firmware-iwlwifi \
+    network-manager  network-manager-gnome  lxpolkit vim wget curl procps\ 
+    git build-essential cmake meson ninja-build pkg-config python3 python3-pip python3-venv \
+    i3-wm i3status i3lock xss-lock polybar picom rofi alacritty \
+    pipewire pipewire-pulse pipewire-alsa  \
     cargo \
     unzip zip p7zip-full unrar tar gzip bzip2 xz-utils \
+    feh maim slop alsa-utils brightnessctl \
     libncursesw5-dev libreadline-dev \
     gettext curl ripgrep fd-find xclip
+
+
+# sudo apt remove rustc cargo
+# curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+# source ~/.cargo/env
 
 # Примечание:
 # - lsd / alacritty / stylua ставятся через cargo (шаг 2)
@@ -40,7 +48,7 @@ echo ">>> [2/6] Установка lsd / alacritty / stylua через cargo..."
 export PATH="$HOME/.cargo/bin:$PATH"
 
 cargo install lsd
-cargo install alacritty
+# cargo install alacritty
 cargo install stylua
 
 # ---------- 3. Установка из git (всё в ~/GIT) ----------

@@ -21,7 +21,7 @@ echo ">>> [1/6] Установка базовых зависимостей и п
 
 sudo apt update
 
-sudo apt install -y xorg xinit x11-xserver-utils firmware-iwlwifi network-manager network-manager-gnome lxpolkit vim coreutils curl git build-essential cmake meson ninja-build pkg-config python3 python3-pip python3-venv i3-wm i3status i3lock xss-lock polybar picom rofi alacritty pipewire pipewire-pulse pipewire-alsa cargo unzip zip p7zip-full unrar tar gzip bzip2 xz-utils feh maim slop alsa-utils brightnessctl libncursesw5-dev libreadline-dev gettext  ripgrep fd-find xclip
+sudo apt install -y xorg xinit x11-xserver-utils firmware-iwlwifi network-manager network-manager-gnome lxpolkit vim coreutils curl git build-essential cmake meson ninja-build pkg-config python3 python3-pip python3-venv i3-wm i3status i3lock xss-lock polybar picom rofi alacritty pipewire pipewire-pulse pipewire-alsa cargo unzip zip p7zip-full tar gzip bzip2 xz-utils feh maim slop alsa-utils brightnessctl libncursesw5-dev libreadline-dev gettext  ripgrep fd-find xclip
 
 
 # sudo apt remove rustc cargo

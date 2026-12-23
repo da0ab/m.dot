@@ -23,7 +23,7 @@ sudo apt update
 
 sudo apt install -y \
     xorg xinit x11-xserver-utils firmware-iwlwifi \
-    network-manager  network-manager-gnome  lxpolkit vim wget curl procps\ 
+    network-manager  network-manager-gnome  lxpolkit vim coreutils curl procps\ 
     git build-essential cmake meson ninja-build pkg-config python3 python3-pip python3-venv \
     i3-wm i3status i3lock xss-lock polybar picom rofi alacritty \
     pipewire pipewire-pulse pipewire-alsa  \
@@ -31,7 +31,7 @@ sudo apt install -y \
     unzip zip p7zip-full unrar tar gzip bzip2 xz-utils \
     feh maim slop alsa-utils brightnessctl \
     libncursesw5-dev libreadline-dev \
-    gettext curl ripgrep fd-find xclip
+    gettext  ripgrep fd-find xclip
 
 
 # sudo apt remove rustc cargo
@@ -103,6 +103,11 @@ echo ">>> [5/6] Развёртывание dotfiles..."
 
 cd "$DOTFILE_DIR"
 
+# создать /etc/screen, если нет
+if [ ! -d "/etc/screen" ]; then
+    sudo mkdir -p /etc/screen
+fi
+
 # .config -> ~/.config
 if [ -d ".config" ]; then
     cp -r .config/* "$HOME/.config/"
@@ -115,16 +120,43 @@ if [ -d ".fonts" ]; then
     fc-cache -f -v
 fi
 
+if [ -d ".bashrc.d" ]; then
+    mkdir -p "$HOME/.bashrc.d"
+    cp -r .fonts/* "$HOME/.bashrc.d/"
+    fc-cache -f -v
+fi
+
 # .bashrc -> ~/.bashrc
 if [ -f ".bashrc" ]; then
     cp .bashrc "$HOME/.bashrc"
 fi
+
+
+# .xinitrc -> ~/.xinitrc
+if [ -f ".xinitrc" ]; then
+    cp .xinitrc "$HOME/.xinitrc"
+fi
+
 
 # keyboard -> /etc/default/keyboard
 if [ -f "keyboard" ]; then
     sudo cp keyboard /etc/default/keyboard
 elif [ -f ".keyboard" ]; then
     sudo cp .keyboard /etc/default/keyboard
+fi
+
+# console-setup -> /etc/default/console-setup
+if [ -f "console-setup" ]; then
+    sudo cp console-setup /etc/default/console-setup
+elif [ -f ".console-setup" ]; then
+    sudo cp .console-setup /etc/default/console-setup
+fi
+
+# issue -> /etc/issue
+if [ -f "issue" ]; then
+    sudo cp issue /etc/issue
+elif [ -f ".issue" ]; then
+    sudo cp .issue /etc/issue
 fi
 
 # ---------- 6. Завершение ----------

@@ -42,7 +42,7 @@ run_sudo apt install -y xorg xinit x11-xserver-utils firmware-iwlwifi \
     python3-venv i3-wm i3status i3lock xss-lock polybar picom rofi alacritty \
     pipewire pipewire-pulse pipewire-alsa cargo unzip zip p7zip-full tar gzip \
     bzip2 xz-utils feh maim slop alsa-utils brightnessctl libncursesw5-dev \
-    libreadline-dev gettext ripgrep fd-find xclip
+    libreadline-dev gettext ripgrep fd-find xclip libtool-bin
 
 # sudo apt remove rustc cargo
 # curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -66,6 +66,11 @@ echo ">>> [3/6] Создание $GIT_DIR и установка git-инстру
 
 mkdir -p "$GIT_DIR"
 cd "$GIT_DIR"
+
+# wget https://ziglang.org/download/0.17.0/zig-linux-x86_64-0.17.0.tar.xz
+# tar -xf zig-linux-x86_64-0.17.0.tar.xz
+# sudo mv zig-linux-x86_64-0.17.0 /opt/zig
+
 
 # ---- neovim ----
 if [ ! -d "$GIT_DIR/neovim" ]; then
